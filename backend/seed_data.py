@@ -3,12 +3,13 @@
 import asyncio
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
-from passlib.context import CryptContext
+import hashlib
 from datetime import datetime, timezone
 import uuid
 
-# Password hashing
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# Simple password hashing (for demo purposes)
+def hash_password(password):
+    return hashlib.sha256(password.encode()).hexdigest()
 
 async def seed_database():
     # Connect to MongoDB
