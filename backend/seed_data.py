@@ -32,7 +32,7 @@ async def seed_database():
             "manager_id": None,
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
-            "hashed_password": pwd_context.hash("password123")
+            "hashed_password": hash_password("password123")
         },
         {
             "id": str(uuid.uuid4()),
@@ -44,7 +44,7 @@ async def seed_database():
             "manager_id": None,
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
-            "hashed_password": pwd_context.hash("password123")
+            "hashed_password": hash_password("password123")
         },
         {
             "id": str(uuid.uuid4()),
@@ -56,7 +56,7 @@ async def seed_database():
             "manager_id": None,
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
-            "hashed_password": pwd_context.hash("password123")
+            "hashed_password": hash_password("password123")
         }
     ]
     
