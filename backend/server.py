@@ -338,6 +338,25 @@ async def get_rocks_epics():
 async def get_delivery_managers():
     return {"delivery_managers": MOCK_DELIVERY_MANAGERS}
 
+@api_router.patch("/timesheet/{timesheet_id}/approve")
+async def approve_timesheet(timesheet_id: str, approval_data: dict, current_user: User = Depends(get_current_user)):
+    if current_user.role == RoleEnum.EMPLOYEE:
+        raise HTTPException(status_code=403, detail="Not enough permissions")
+    
+    try:
+        approved = approval_data.get('approved', True)
+        result = await db.timesheets.update_one(
+            {"id": timesheet_id},
+            {"$set": {"is_approved": approved}}
+        )
+        
+        if result.matched_count == 0:
+            raise HTTPException(status_code=404, detail="Timesheet not found")
+        
+        return {"message": f"Timesheet {'approved' if approved else 'rejected'} successfully"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail="Failed to update timesheet status")
+
 @api_router.get("/dashboard/stats")
 async def get_dashboard_stats(current_user: User = Depends(get_current_user)):
     stats = {}
