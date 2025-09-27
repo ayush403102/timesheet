@@ -30,9 +30,14 @@ api_router = APIRouter(prefix="/api")
 
 # Security
 security = HTTPBearer()
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 SECRET_KEY = "timesheet_secret_key_change_in_production"
 ALGORITHM = "HS256"
+
+def hash_password(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+
+def verify_password(plain_password, hashed_password):
+    return hash_password(plain_password) == hashed_password
 
 # Enums
 class LocationEnum(str, Enum):
